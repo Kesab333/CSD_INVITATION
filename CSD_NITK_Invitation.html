@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSD NITK • Christmas 2026 &amp; New Year 2027 Invitation</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Poppins:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<canvas id="fx" aria-hidden="true"></canvas>
+<div id="banner" aria-hidden="true">HAPPY NEW YEAR 2027!</div>
+
+<header>
+  <a href="#top" class="logo"><img src="assets/logos/csd.png" alt="CSD"></a>
+  <nav><a href="#event" class="hot">🎉 4 Jan Event</a><a href="#leadership">Coordinators</a><a href="#santa">Secret Santa</a><a href="#team">Our People</a><a href="#gallery">Gallery</a></nav>
+  <div class="tools">
+    <button id="celebrate">🎆 Celebrate</button>
+    <button id="music">🎵 Music</button>
+    <button id="sfx" title="Sound effects on/off">🔔</button>
+    <button id="mode" title="System / Dark / Light">🖥️ System</button>
+  </div>
+  <div class="nitk-chip"><img src="assets/logos/nitk.png" alt="NITK Surathkal emblem" width="235" height="159"><span><b>NITK</b>Surathkal</span></div>
+</header>
+<div id="lights" aria-hidden="true"></div>
+
+<main id="top">
+<section id="event" class="spot-wrap">
+  <div class="spot">
+    <div class="spot-bg"></div>
+    <div class="spot-body">
+      <p class="ribbon">★ Save the date • You are invited ★</p>
+      <h2 class="big-date"><span>4</span> JANUARY <span>2027</span></h2>
+      <p class="spot-sub">Monday • Full-day CSD Christmas &amp; New Year Celebration</p>
+      <div class="count" id="cd-ev"><div><b>00</b><small>Days</small></div><div><b>00</b><small>Hours</small></div><div><b>00</b><small>Mins</small></div><div><b>00</b><small>Secs</small></div></div>
+      <p class="hint" id="st-ev"></p>
+      <div class="chips">
+        <div style="--d:0s"><i>👗</i><small>Dress code</small><b><u class="r"></u>Red <u class="g"></u>Green <u class="w"></u>White</b></div>
+        <div style="--d:.2s"><i>🎁</i><small>Don’t forget</small><b>Bring your wrapped gift</b></div>
+        <div style="--d:.4s"><i>🎅</i><small>Highlight</small><b>Secret Santa</b></div>
+        <div style="--d:.6s"><i>🎲</i><small>In store</small><b>Fun games &amp; activities</b></div>
+      </div>
+      <div class="row center"><button class="ics primary big">📅 Add to my calendar</button><a class="btn big" href="#team">✉ Open my invitation</a></div>
+    </div>
+    <img class="santa" src="assets/gifs/santa.gif" alt="Santa giving a thumbs up" onclick="CSD.celebrate(true)">
+  </div>
+</section>
+<a id="floater" href="#event">🎉 CSD Celebration <b id="days-left"></b></a>
+
+<section id="leadership" class="reveal">
+  <p class="eyebrow">Heads of the Centre</p><h2>CSD Coordinators</h2>
+  <div id="leads"></div>
+</section>
+<section class="hero">
+  <div>
+    <span id="badge"></span>
+    <h1 id="title"></h1>
+    <p class="lead">Centre for System Design, NITK Surathkal warmly invites all Faculty and Staff to step into 2027 with laughter, gifts and unforgettable memories.</p>
+    <div class="row">
+      <a class="btn primary" href="#team">✉ Open your invitation</a>
+      <button class="ics green">📅 Save 4 Jan</button>
+      <select id="sim" aria-label="Preview a date">
+        <option value="live">Today</option><option value="2026-12-25">Preview 25 Dec</option><option value="2026-12-31">Preview 31 Dec</option><option value="2027-01-01">Preview 1 Jan</option><option value="2027-01-04">Preview 4 Jan</option>
+      </select>
+    </div>
+    <div id="quote"><p id="qtext"></p><div class="row"><span id="qby"></span><button id="qprev" aria-label="Previous">←</button><button id="qnext" aria-label="Next">→</button></div></div>
+  </div>
+  <div>
+    <div id="stage" class="stage3d"></div>
+    <p class="hint">Drag to turn • tap Santa, the elf, gifts, tree, train or sleigh</p>
+  </div>
+</section>
+
+<section class="reveal">
+  <p class="eyebrow">Ticking towards magic • IST</p><h2>Countdown to New Year</h2>
+  <div class="card narrow"><div class="count" id="cd-ny"><div><b>00</b><small>Days</small></div><div><b>00</b><small>Hours</small></div><div><b>00</b><small>Mins</small></div><div><b>00</b><small>Secs</small></div></div><p class="hint" id="st-ny"></p></div>
+</section>
+
+<section class="reveal">
+  <p class="eyebrow">A little film for you</p><h2>Season’s Greetings</h2>
+  <video id="film" src="assets/video/greeting.mp4" poster="assets/video/poster.jpg" controls playsinline preload="metadata"></video>
+</section>
+
+<section id="santa" class="reveal">
+  <p class="eyebrow">For all faculty &amp; staff</p><h2>Secret Santa</h2>
+  <div class="two">
+    <div class="card">
+      <p class="lead">Wrap a thoughtful gift, keep your identity a mystery, add a playful clue and bring it on Monday, 4 January.</p>
+      <div id="checks">
+        <label><input type="checkbox"> Pick a thoughtful gift 🎁</label>
+        <label><input type="checkbox"> Wrap it in red, green or white 🎀</label>
+        <label><input type="checkbox"> Write an anonymous clue tag 🕵️</label>
+        <label><input type="checkbox"> Bring it along on 4 January 🎄</label>
+      </div>
+      <div class="track"><div id="bar"></div></div><p class="hint" id="ready">0 / 4 festive steps ready</p>
+    </div>
+    <div class="card">
+      <div id="giftstage" class="stage3d"></div><p class="hint">Tap the mystery box</p>
+      <div class="row"><button id="clue" class="green">✨ Gift clue</button><button id="shuffle" class="primary">🎅 Demo pairings</button></div>
+      <p id="cluebox"></p>
+      <div id="lookup" hidden><select id="who" aria-label="Your name"></select><div class="row"><button id="reveal">👁 Reveal</button><button id="hide">🙈 Hide</button></div><p id="match"></p><p class="hint">A demo shuffle in this browser only. It changes on every reload, so don’t use it as the official draw.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="reveal">
+  <p class="eyebrow">Mark your dates</p><h2>Clock &amp; Calendar</h2>
+  <div class="time">
+    <div class="card clock">
+      <svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="92" fill="none" stroke="var(--gold)" stroke-width="4"/><path d="M100 14v9" transform="rotate(0 100 100)" stroke="currentColor" opacity="0.9"/><path d="M100 14v4" transform="rotate(6 100 100)" stroke="currentColor" opacity="0.35"/><path d="M100 14v4" transform="rotate(12 100 100)" stroke="currentColor" opacity="0.35"/><path d="M100 14v4" transform="rotate(18 100 100)" stroke="currentColor" opacity="0.35"/><path d="M100 14v4" transform="rotate(24 100 100)" stroke="currentColor" opacity="0.35"/><path d="M100 14v9" transform="rotate(30 100 100)" stroke="currentColor" opacity="0.9"/><path d="M100 14v4" transform="rotate(36 100 100)" stroke="currentColor" opacity="0.35"/><path d="M100 14v4" transform="rotate(42 100 100)" stroke="currentColor" opacity="0.35"/><path d="M100 14v4" transform="rotate(48 100 100)" stroke="currentColor" opacity="0.35"/><path d="M100 14v4" transform="rotate(54 100 100)" stroke="currentColor" opacity="0.35"/><path d="M100 14v9" transform="rotate(60 100 100)" stroke="currentColor" opacity="0.9"/><path d="M100 14v4" transform="rotate(66 100 100)" stroke="currentColor" opacity="0.35"/><path d="M100 14v4" transform="rotate(72 100 100)" stroke="currentColor" opacity="0.35"/><path d="M100 14v4" transform="rotate(78 100 100)" stroke="currentColor" opacity="0.35"/><path d="M100 14v4" transform="rotate(84 100 100)" stroke="currentColor" opacity="0.35"/><path d="M100 14v9" transform="rotate(90 100 100)" stroke="currentColor" opacity="0.9"/><path d="M100 14v4" transform="rotate(96 100 100)" stroke="currentColor" opacity="0.35"/><path d="M100 14v4" transform="rotate(102 100 100)" stroke="currentColor" opacity="0.35"/><path d="M100 14v4" transform="rotate(108 100 100)" stroke="currentColor" opacity="0.35"/><path d="M100 14v4" transform="rotate(114 100 100)" stroke="currentColor" opacity="0.35"/><path d="M100 14v9" transform="rotate(120 100 100)" stroke="currentColor" opacity="0.9"/><path d="M100 14v4" transform="rotate(126 100 100)" stroke="currentColor" opacity="0.35"/><path d="M100 14v4" transform="rotate(132 100 100)" stroke="currentColor" opacity="0.35"/><path d="M100 14v4" transform="rotate(138 100 100)" stroke="currentColor" opacity="0.35"/><path d="M100 14v4" transform="rotate(144 100 100)" stroke="currentColor" opacity="0.35"/><path d="M100 14v9" transform="rotate(150 100 100)" stroke="currentColor" opacity="0.9"/><path d="M100 14v4" transform="rotate(156 100 100)" stroke="currentColor" opacity="0.35"/><path d="M100 14v4" transform="rotate(162 100 100)" stroke="currentColor" opacity="0.35"/><path d="M100 14v4" transform="rotate(168 100 100)" stroke="currentColor" opacity="0.35"/><path d="M100 14v4" transform="rotate(174 100 100)" stroke="currentColor" opacity="0.35"/><path d="M100 14v9" transform="rotate(180 100 100)" stroke="currentColor" opacity="0.9"/><path d="M100 14v4" transform="rotate(186 100 100)" stroke="currentColor" opacity="0.35"/><path d="M100 14v4" transform="rotate(192 100 100)" stroke="currentColor" opacity="0.35"/><path d="M100 14v4" transform="rotate(198 100 100)" stroke="currentColor" opacity="0.35"/><path d="M100 14v4" transform="rotate(204 100 100)" stroke="currentColor" opacity="0.35"/><path d="M100 14v9" transform="rotate(210 100 100)" stroke="currentColor" opacity="0.9"/><path d="M100 14v4" transform="rotate(216 100 100)" stroke="currentColor" opacity="0.35"/><path d="M100 14v4" transform="rotate(222 100 100)" stroke="currentColor" opacity="0.35"/><path d="M100 14v4" transform="rotate(228 100 100)" stroke="currentColor" opacity="0.35"/><path d="M100 14v4" transform="rotate(234 100 100)" stroke="currentColor" opacity="0.35"/><path d="M100 14v9" transform="rotate(240 100 100)" stroke="currentColor" opacity="0.9"/><path d="M100 14v4" transform="rotate(246 100 100)" stroke="currentColor" opacity="0.35"/><path d="M100 14v4" transform="rotate(252 100 100)" stroke="currentColor" opacity="0.35"/><path d="M100 14v4" transform="rotate(258 100 100)" stroke="currentColor" opacity="0.35"/><path d="M100 14v4" transform="rotate(264 100 100)" stroke="currentColor" opacity="0.35"/><path d="M100 14v9" transform="rotate(270 100 100)" stroke="currentColor" opacity="0.9"/><path d="M100 14v4" transform="rotate(276 100 100)" stroke="currentColor" opacity="0.35"/><path d="M100 14v4" transform="rotate(282 100 100)" stroke="currentColor" opacity="0.35"/><path d="M100 14v4" transform="rotate(288 100 100)" stroke="currentColor" opacity="0.35"/><path d="M100 14v4" transform="rotate(294 100 100)" stroke="currentColor" opacity="0.35"/><path d="M100 14v9" transform="rotate(300 100 100)" stroke="currentColor" opacity="0.9"/><path d="M100 14v4" transform="rotate(306 100 100)" stroke="currentColor" opacity="0.35"/><path d="M100 14v4" transform="rotate(312 100 100)" stroke="currentColor" opacity="0.35"/><path d="M100 14v4" transform="rotate(318 100 100)" stroke="currentColor" opacity="0.35"/><path d="M100 14v4" transform="rotate(324 100 100)" stroke="currentColor" opacity="0.35"/><path d="M100 14v9" transform="rotate(330 100 100)" stroke="currentColor" opacity="0.9"/><path d="M100 14v4" transform="rotate(336 100 100)" stroke="currentColor" opacity="0.35"/><path d="M100 14v4" transform="rotate(342 100 100)" stroke="currentColor" opacity="0.35"/><path d="M100 14v4" transform="rotate(348 100 100)" stroke="currentColor" opacity="0.35"/><path d="M100 14v4" transform="rotate(354 100 100)" stroke="currentColor" opacity="0.35"/><g id="nums"></g>
+      <line id="hh" x1="100" y1="100" x2="100" y2="55" stroke="var(--ink)" stroke-width="6"/><line id="mh" x1="100" y1="100" x2="100" y2="36" stroke="var(--green)" stroke-width="4"/><line id="sh" x1="100" y1="112" x2="100" y2="28" stroke="var(--red)" stroke-width="2"/><circle cx="100" cy="100" r="5" fill="var(--gold)"/></svg>
+      <div id="digital"></div><p class="hint" id="today"></p>
+    </div>
+    <div class="card"><div class="two"><div id="dec"></div><div id="jan"></div></div><p id="calnote">Tap a highlighted date.</p><button class="ics green">Download .ics</button></div>
+  </div>
+</section>
+
+<section id="team">
+  <p class="eyebrow">A separate invitation for every person</p><h2>Our Faculty &amp; Staff Family</h2>
+  <div class="filters">
+    <div id="tabs" class="row" style="margin:0"><button data-f="all" class="on">Everyone (81)</button><button data-f="faculty">Faculty (42)</button><button data-f="staff">Staff (39)</button></div>
+    <input id="search" type="search" placeholder="🔍 Search name, role or department">
+  </div>
+  <p id="count"></p>
+  <div id="people"></div>
+</section>
+
+<section id="gallery">
+  <p class="eyebrow">Moments to remember</p><h2>Gallery</h2>
+  <div class="filters">
+    <div id="views" class="row" style="margin:0"><button data-v="ring" class="on">🎠 3D carousel</button><button data-v="grid">▦ Grid</button><button data-v="scatter">🃏 Scatter</button><button data-v="cinema">🎬 Cinema</button></div>
+    <button id="slideshow">▶ Slideshow</button><button id="rescan">↻ Refresh</button>
+    <label class="btn">＋ Preview photos<input id="pick" type="file" accept="image/*,video/*" multiple hidden></label>
+  </div>
+  <p id="galcount" class="hint"></p>
+  <div id="gal"></div>
+</section>
+</main>
+
+<footer>
+  <div><img src="assets/logos/csd.png" alt="CSD"><span>×</span><img src="assets/logos/nitk.png" alt="NITK"></div>
+  <p><b>Warmest wishes from the Centre for System Design, NITK Surathkal</b></p>
+  <p>Christmas 2026 &amp; New Year 2027 • Monday, 4 January 2027 • Red | Green | White</p>
+</footer>
+
+<div id="modal" class="overlay" role="dialog" aria-modal="true" aria-label="Personal invitation" hidden>
+  <button id="m-close" class="close">✕ Close</button>
+  <button id="envelope"><span class="flap"></span><img class="peek" src="assets/gifs/santa.gif" alt=""><span class="seal">🎄</span><span class="to"><small>Tap to open • a personal invitation for</small><span id="env-name"></span></span></button>
+  <div class="sheet">
+    <div class="side">
+      <div id="m-photo"></div><h3 id="m-name"></h3><p id="m-role"></p><p id="m-dept"></p><img id="m-gif" src="assets/gifs/santa.gif" alt="">
+    </div>
+    <div>
+      <h3 id="m-head"></h3><p id="m-hello"></p><p id="m-body"></p><p id="m-wish"></p><p id="m-verse"></p>
+      <div class="invite-box">📅 <b>Monday, 4 January 2027</b> • full-day celebration<br>🎁 Secret Santa &amp; fun games — bring your wrapped gift<br>🎨 Dress code: Red · Green · White</div>
+      <div class="row"><button id="m-prev">← Previous</button><button id="m-next">Next →</button><button id="m-again">↻ Verse</button><button id="m-party" class="primary">🎆 Celebrate</button></div>
+      <div class="row" style="margin-top:.6rem"><button id="m-copy">📋 Copy text</button><button id="m-save">🖼 Save card</button><button id="m-link">🔗 Copy link</button></div>
+    </div>
+  </div>
+</div>
+
+<div id="light" class="overlay" role="dialog" aria-modal="true" aria-label="Gallery viewer" hidden>
+  <button id="l-close" class="close">✕ Close</button>
+  <div id="slide"></div><p id="cap"></p>
+  <div class="row" style="margin:0"><button id="l-prev">←</button><button id="l-play">▶ Slideshow</button><button id="l-next">→</button><button id="l-love">❤️ Love it</button></div>
+</div>
+<div id="toast" role="status"></div>
+
+<script src="assets/lib/three.min.js"></script>
+<script src="assets/lib/GLTFLoader.js"></script>
+<script src="assets/models/pack.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/wishes.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/scene.js"></script>
+<script src="assets/js/gallery.js"></script>
+</body>
+</html>

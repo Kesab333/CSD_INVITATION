@@ -1,0 +1,2 @@
+Copy photos / GIFs / videos into this folder, then run update_gallery (see README.txt).
+The three photos here (01- to 03-) can be kept or deleted.
