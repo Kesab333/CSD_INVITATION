@@ -13,7 +13,7 @@ function manifest(){return new Promise(res=>{const s=document.createElement('scr
 async function listing(){ // works on local servers and hosts that list folders
   if(!location.protocol.startsWith('http'))return [];
   try{const r=await fetch(DIR,{cache:'no-store'});if(!r.ok)return [];const d=new DOMParser().parseFromString(await r.text(),'text/html');
-    return [...d.querySelectorAll('a[href]')].map(a=>decodeURIComponent(a.getAttribute('href').split('?')[0].split('/').pop())).filter(Boolean);}catch(e){return [];}}
+    return [...d.querySelectorAll('a[href]')].map(a=>decodeURIComponent(a.getAttribute('href').split('?')[0]).replace(/\\/g,'/').split('/').pop()).filter(Boolean);}catch(e){return [];}}
 const exists=name=>new Promise(res=>{const v=VID.test(name),el=v?document.createElement('video'):new Image();
   el[v?'onloadedmetadata':'onload']=()=>res(true);el.onerror=()=>res(false);el.src=DIR+name;});
 async function numbered(){ // 1.jpg, 2.png ... are found even with no manifest
