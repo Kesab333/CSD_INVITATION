@@ -32,16 +32,15 @@ async function scan(announce){
   if(announce)C.toast(items.length+' items in the gallery');
 }
 const media=(it,full)=>it.video?`<video src="${esc(it.src)}" ${full?'controls autoplay':'muted loop autoplay'} playsinline></video>`:`<img src="${esc(it.src)}" alt="${esc(it.name)}" draggable="false" ${full?'':'loading="lazy"'}>`;
-const title=it=>it.name.replace(/\.[^.]+$/,'').replace(/^\d+[-_ ]*/,'').replace(/[-_]+/g,' ');
 let slots=[],target=null,speed=0,front=-1,cine=null,cidx=0,top=10;
 function render(){
   const box=$('#gal');$('#galcount').textContent=items.length+' photos & videos';clearInterval(cine);front=-1;target=null;
   if(!items.length){box.className='';box.innerHTML='<p class="empty">No photos yet. Put them in <b>assets/gallery</b>, then run the update script (see README).</p>';return;}
   box.className=view;
-  const card=(it,i,style='')=>`<button type="button" class="shot" data-i="${i}" style="${style}">${media(it)}<span>${esc(title(it))}</span></button>`;
+  const card=(it,i,style='')=>`<button type="button" class="shot" data-i="${i}" style="${style}">${media(it)}</button>`;
   if(view==='ring'){ // short lists are repeated so the ring always looks full
     slots=[];const n=items.length<6?items.length*Math.ceil(6/items.length):Math.min(items.length,18);for(let i=0;i<n;i++)slots.push(i%items.length);
-    box.innerHTML=`<div class="rays"></div><div class="carousel">${slots.map(i=>card(items[i],i)).join('')}</div><button type="button" class="arrow l" aria-label="Previous">‹</button><button type="button" class="arrow r" aria-label="Next">›</button><p class="caption"></p><div class="thumbs">${items.slice(0,18).map((it,i)=>`<button type="button" data-t="${i}">${media(it)}</button>`).join('')}</div>`;
+    box.innerHTML=`<div class="rays"></div><div class="carousel">${slots.map(i=>card(items[i],i)).join('')}</div><button type="button" class="arrow l" aria-label="Previous">‹</button><button type="button" class="arrow r" aria-label="Next">›</button><div class="thumbs">${items.slice(0,18).map((it,i)=>`<button type="button" data-t="${i}">${media(it)}</button>`).join('')}</div>`;
     $('.arrow.l',box).onclick=()=>turnBy(-1);$('.arrow.r',box).onclick=()=>turnBy(1);
     $$('[data-t]',box).forEach(b=>b.onclick=()=>face(slots.indexOf(+b.dataset.t)));
     $$('.carousel .shot',box).forEach((b,s)=>b.onclick=()=>{if(moved)return;if(s===front)open(+b.dataset.i);else face(s);});
@@ -56,10 +55,10 @@ function render(){
       b.ondblclick=()=>open(+b.dataset.i);});
     toss();
   } else if(view==='cinema'){
-    box.innerHTML='<div class="screen"></div><div class="progress"><i></i></div><p class="caption"></p>';
+    box.innerHTML='<div class="screen"></div><div class="progress"><i></i></div>';
     const screen=$('.screen',box);
     const next=()=>{const i=cidx++%items.length,it=items[i],d=document.createElement('div');d.className='frame k'+(cidx%4);d.innerHTML=media(it);d.onclick=()=>open(i);screen.appendChild(d);while(screen.children.length>2)screen.firstChild.remove();
-      $('.caption',box).textContent=title(it);const bar=$('.progress i',box);bar.style.animation='none';void bar.offsetWidth;bar.style.animation='';};
+      const bar=$('.progress i',box);bar.style.animation='none';void bar.offsetWidth;bar.style.animation='';};
     next();cine=setInterval(()=>{if($('#light').hidden)next();},4000);
   } else {
     box.innerHTML=items.map((it,i)=>card(it,i,`--d:${i%8*90}ms`)).join('');
@@ -80,7 +79,7 @@ function turnBy(d){face((front+d+slots.length)%slots.length);}
 function place(){const list=$$('#gal .carousel .shot');if(!list.length)return;const step=2*Math.PI/list.length,w=list[0].offsetWidth,R=Math.max(0,Math.min(g.clientWidth/2-w*.45,w*1.55));
   let best=0,bf=-1;list.forEach((el,i)=>{const t=i*step+angle*Math.PI/180,x=Math.sin(t),f=(Math.cos(t)+1)/2;if(f>bf){bf=f;best=i;}
     el.style.transform=`translate(${x*R}px,${(f-1)*55}px) scale(${.45+.65*f}) perspective(900px) rotateY(${-x*38}deg)`;el.style.zIndex=Math.round(f*100);el.style.opacity=.25+.75*f;el.style.filter=`brightness(${.45+.55*f})`;});
-  if(best!==front){front=best;list.forEach((el,i)=>el.classList.toggle('front',i===best));const i=slots[best];$('#gal .caption').textContent=title(items[i]);$$('#gal [data-t]').forEach((b,n)=>b.classList.toggle('on',n===i));}}
+  if(best!==front){front=best;list.forEach((el,i)=>el.classList.toggle('front',i===best));const i=slots[best];$$('#gal [data-t]').forEach((b,n)=>b.classList.toggle('on',n===i));}}
 let idle=0;
 (function turn(){if(view==='ring'&&$('#light').hidden){
   if(drag){}else if(target!==null){angle+=(target-angle)*.09;if(Math.abs(target-angle)<.3){angle=target;target=null;idle=150;}}
@@ -89,7 +88,7 @@ let idle=0;
 
 const light=$('#light');
 const FX=['zoom','slidein','spinin','dropin'];
-function show(){const it=items[idx],s=$('#slide');s.innerHTML=media(it,true);s.className='';void s.offsetWidth;s.className=FX[Math.floor(Math.random()*FX.length)];$('#cap').textContent=(idx+1)+' / '+items.length+' • '+title(it);}
+function show(){const it=items[idx],s=$('#slide');s.innerHTML=media(it,true);s.className='';void s.offsetWidth;s.className=FX[Math.floor(Math.random()*FX.length)];$('#cap').textContent=(idx+1)+' / '+items.length;}
 function open(i){idx=i;light.hidden=false;document.body.style.overflow='hidden';show();C.play('chime');}
 function close(){light.hidden=true;document.body.style.overflow='';$('#slide').innerHTML='';stop();}
 function go(d){idx=(idx+d+items.length)%items.length;show();C.play('pop');}
